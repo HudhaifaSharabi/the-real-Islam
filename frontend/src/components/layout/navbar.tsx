@@ -17,6 +17,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface NavbarProps {
   onOpenRequest: () => void;
+  /** Keeps the top transparent navbar high-contrast over full-bleed dark hero imagery */
+  overDarkHero?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ interface NavbarProps {
  *    and live 60-30-10 media previews on hover.
  * 3. Includes a Mobile Thumb-Zone floating CTA pill for effortless one-hand access.
  */
-export function Navbar({ onOpenRequest }: NavbarProps) {
+export function Navbar({ onOpenRequest, overDarkHero = true }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showMobileDock, setShowMobileDock] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,6 +45,7 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
 
   const activeChapter =
     NAV_CHAPTERS.find((c) => c.id === activeChapterId) ?? NAV_CHAPTERS[0];
+  const isOverDarkHero = overDarkHero && !isScrolled && !menuOpen;
 
   // Track scroll thresholds for pill morph & mobile thumb dock
   useEffect(() => {
@@ -196,7 +199,12 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
                   : "translate-x-0 opacity-100"
               )}
             >
-              <BrandLogo variant="horizontal" priority className="h-8 sm:h-9" />
+              <BrandLogo
+                variant="horizontal"
+                surface={isOverDarkHero ? "dark" : "auto"}
+                priority
+                className="h-8 sm:h-9"
+              />
             </div>
 
             <div
@@ -251,7 +259,10 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
               <nav
                 aria-label="Primary sections"
                 className={cn(
-                  "flex items-center gap-7 text-sm font-medium text-ink-secondary transition-opacity duration-300",
+                  "flex items-center gap-7 text-sm font-medium transition-opacity duration-300",
+                  isOverDarkHero
+                    ? "text-alabaster/80"
+                    : "text-ink-secondary",
                   menuOpen && "pointer-events-none opacity-0"
                 )}
               >
@@ -262,8 +273,11 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
                       key={chapter.id}
                       href={chapter.href}
                       className={cn(
-                        "group relative py-1 transition-colors hover:text-ink",
-                        isActive && "text-ink"
+                        "group relative py-1 transition-colors",
+                        isOverDarkHero
+                          ? "hover:text-alabaster"
+                          : "hover:text-ink",
+                        isActive && (isOverDarkHero ? "text-alabaster" : "text-ink")
                       )}
                     >
                       <span>{chapter.label}</span>
@@ -284,7 +298,13 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
 
           {/* Right: Theme Toggle + Editorial Menu Trigger + Magnetic 10% Solar CTA */}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <ThemeToggle className="h-9 w-9 sm:h-10 sm:w-10" />
+            <ThemeToggle
+              className={cn(
+                "h-9 w-9 sm:h-10 sm:w-10",
+                isOverDarkHero &&
+                  "border-alabaster/20 bg-navy/55 text-alabaster hover:border-solar hover:text-solar"
+              )}
+            />
 
             <button
               type="button"
@@ -293,7 +313,10 @@ export function Navbar({ onOpenRequest }: NavbarProps) {
               aria-controls="editorial-curtain-menu"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               className={cn(
-                "inline-flex h-9 items-center gap-2 rounded-full border border-border-subtle bg-elevated/80 px-3.5 text-xs font-semibold tracking-wider uppercase text-ink backdrop-blur-md transition-all duration-300 hover:border-accent hover:text-accent sm:h-10 sm:px-4 cursor-pointer",
+                "inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-md transition-all duration-300 hover:border-accent hover:text-accent sm:h-10 sm:px-4 cursor-pointer",
+                isOverDarkHero
+                  ? "border-alabaster/20 bg-navy/55 text-alabaster"
+                  : "border-border-subtle bg-elevated/80 text-ink",
                 menuOpen && "border-accent text-accent"
               )}
             >

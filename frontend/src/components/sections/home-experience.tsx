@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Lock, MessageSquareHeart, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, MessageSquareHeart } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { SolarHorizon } from "@/components/canvas/solar-horizon";
+import { CinematicDoorHero } from "@/components/hero/cinematic-door-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandMedia } from "@/components/media/brand-media";
 import { JoinRequestModal } from "@/components/cta/join-request-modal";
@@ -59,86 +59,16 @@ export function HomeExperience() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <Navbar onOpenRequest={() => setModalOpen(true)} />
+      <Navbar overDarkHero onOpenRequest={() => setModalOpen(true)} />
 
       <main className="flex-1">
         {/* ================================================================
-            HERO SECTION — 60% Canvas | 30% Deep Editorial Ink | 10% Solar CTA
+            CHAPTER 01 — 3-LAYER POV DOORWAY CINEMATIC HERO
            ================================================================ */}
-        <section
-          id="hero"
-          className="relative flex min-h-screen items-center overflow-hidden border-b border-border-subtle pt-20"
-        >
-          <SolarHorizon />
-
-          <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-            <div className="max-w-2xl">
-              <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-elevated/80 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-ink-secondary backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-accent" />
-                  A Quiet Space for Honest Questions
-                </span>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <h1 className="mt-8 font-serif text-5xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-7xl">
-                  Beyond the headlines lies{" "}
-                  <span className="text-accent">a story of light</span> worth
-                  hearing yourself.
-                </h1>
-              </Reveal>
-
-              <Reveal delay={0.2}>
-                <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
-                  Explore the real message of Islam with clarity, dignity, and
-                  openness—from the place of Jesus and scripture to life&apos;s
-                  deepest questions—then join a private, moderated conversation
-                  at your own pace.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.3}>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setModalOpen(true)}
-                    className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-ink-on-solar shadow-lg shadow-accent/20 transition-all duration-300 hover:bg-accent-hover cursor-pointer"
-                  >
-                    <span>Request Private Group Access</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </button>
-
-                  <a
-                    href="#journey"
-                    className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-elevated/60 px-7 py-4 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
-                  >
-                    <span>How Conversations Work</span>
-                  </a>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.38}>
-                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Lock className="h-3.5 w-3.5 text-accent" />
-                    Invitation-only groups
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-                    Respectful, zero-pressure dialogue
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-accent" />
-                    Light &amp; Dark editorial modes
-                  </span>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
+        <CinematicDoorHero onOpenRequest={() => setModalOpen(true)} />
 
         {/* ================================================================
-            60-30-10 VISUAL ARCHITECTURE & MEDIA SYSTEM FOUNDATION
+            CHAPTER 02 — 60-30-10 VISUAL ARCHITECTURE & MEDIA SYSTEM
            ================================================================ */}
         <section
           id="visual-language"
@@ -162,7 +92,6 @@ export function HomeExperience() {
               </div>
             </Reveal>
 
-            {/* 3-Color Ratio Swatches */}
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {PALETTE_SWATCHES.map((item, idx) => (
                 <Reveal key={item.ratio} delay={idx * 0.08}>
@@ -192,7 +121,6 @@ export function HomeExperience() {
               ))}
             </div>
 
-            {/* 60-30-10 Media System Showcase */}
             <div className="mt-14 grid gap-8 lg:grid-cols-2">
               <Reveal>
                 <BrandMedia
@@ -222,7 +150,7 @@ export function HomeExperience() {
         </section>
 
         {/* ================================================================
-            PRIVATE REQUEST-BASED CONVERSATION GROUPS (THE CORE CTA)
+            CHAPTER 03 & 04 — PRIVATE REQUEST-BASED CONVERSATION GROUPS
            ================================================================ */}
         <section id="journey" className="py-24 lg:py-32">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -262,7 +190,6 @@ export function HomeExperience() {
               ))}
             </div>
 
-            {/* Signature Contrast CTA Banner (30% Deep Contrast Surface + 10% Solar Action) */}
             <Reveal delay={0.15}>
               <div
                 id="private-groups"

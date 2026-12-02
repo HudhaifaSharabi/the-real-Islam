@@ -146,6 +146,18 @@ html.lenis body {
   filter: url(#tri-tone-60-30-10);
 }
 
+@keyframes heroMote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(14px, -22px, 0) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
