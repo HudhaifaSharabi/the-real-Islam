@@ -34,6 +34,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       touchMultiplier: 1.5,
     });
 
+    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
+
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => {
@@ -44,6 +46,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      delete (window as Window & { __lenis?: Lenis }).__lenis;
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

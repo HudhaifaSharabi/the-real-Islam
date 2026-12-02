@@ -18,7 +18,6 @@ export interface HeroSceneConfig {
   /** Highlighted word rendered in Solar Amber (#FD9A01) */
   accentWord: string;
   ctaLabel: string;
-  hasCustomLayers: boolean;
   layers: HeroSceneLayers;
 }
 
@@ -27,8 +26,7 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
     key: "night",
     phrase: "Still searching for",
     accentWord: "peace?",
-    ctaLabel: "Talk Privately",
-    hasCustomLayers: true,
+    ctaLabel: "Step Into the Light",
     layers: {
       background: "/hero/scene-1/city-night.jpg",
       midground: "/hero/scene-1/Midtown-Room-Night.png",
@@ -40,7 +38,6 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
     phrase: "Peace was waiting",
     accentWord: "here.",
     ctaLabel: "Talk Privately",
-    hasCustomLayers: true,
     layers: {
       background: "/hero/scene-2/03-City.png",
       midground: "/hero/scene-2/02-Room.png",
@@ -48,5 +45,3 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
     },
   },
 };
-
-export const SCENE_AUTO_TRANSITION_MS = 5500;
