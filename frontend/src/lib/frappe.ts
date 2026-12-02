@@ -96,3 +96,24 @@ export async function submitGroupJoinRequest(
     referenceId: result.message.name,
   };
 }
+
+export interface WaitlistPayload {
+  email: string;
+}
+
+export async function submitWaitlistEntry(
+  payload: WaitlistPayload
+): Promise<{ status: "subscribed" | "demo" }> {
+  if (!isFrappeConfigured()) {
+    return { status: "demo" };
+  }
+
+  await frappeFetch("/api/method/platform_core.api.waitlist.subscribe", {
+    method: "POST",
+    body: {
+      email: payload.email,
+    },
+  });
+
+  return { status: "subscribed" };
+}
