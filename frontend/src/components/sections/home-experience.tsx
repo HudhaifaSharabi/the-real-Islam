@@ -65,7 +65,10 @@ export function HomeExperience() {
         {/* ================================================================
             HERO SECTION — 60% Canvas | 30% Deep Editorial Ink | 10% Solar CTA
            ================================================================ */}
-        <section className="relative flex min-h-[88vh] items-center overflow-hidden border-b border-border-subtle">
+        <section
+          id="hero"
+          className="relative flex min-h-screen items-center overflow-hidden border-b border-border-subtle pt-20"
+        >
           <SolarHorizon />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
