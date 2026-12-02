@@ -406,8 +406,8 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
       aria-label="The Real Islam — Opening Scene"
       className="relative flex h-screen min-h-[600px] w-full items-center justify-center overflow-hidden bg-[#04070d] text-alabaster select-none"
     >
-      {/* Exact 16:9 Cinema Stage on md+ so 100% of artwork details stay visible & properly scaled */}
-      <div className="relative h-full w-full overflow-hidden [perspective:1400px] [transform-style:preserve-3d] md:h-[min(100vh,56.25vw)] md:w-[min(100vw,177.78vh)]">
+      {/* Full-bleed edge-to-edge 3D Perspective Stage */}
+      <div className="relative h-full w-full overflow-hidden [perspective:1400px] [transform-style:preserve-3d]">
         {/* LAYER 1 (Z-FAR): City Skyline behind Cut-Out Windows */}
         <div
           ref={bgLayerRef}
@@ -507,11 +507,11 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
           className={cn(
             "pointer-events-none absolute z-[25] inset-x-0 bottom-10 px-6 sm:px-10 md:inset-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:px-0",
             isDawn
-              ? "md:left-[5%] md:right-auto"
-              : "md:left-[61.5%] md:right-[10.5%]"
+              ? "md:left-[5.5%] md:right-auto"
+              : "md:left-[60.5%] md:right-[10%]"
           )}
         >
-          <div className="pointer-events-auto max-w-md">
+          <div className="pointer-events-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={scene.key}
@@ -521,14 +521,17 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-6"
               >
-                <h1 className="font-serif text-4xl font-semibold uppercase leading-[0.98] tracking-[0.06em] text-alabaster drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-[3.5rem]">
-                  <span className="block overflow-hidden">
-                    <span ref={introLine1Ref} className="block">
+                <h1 className="font-serif text-3xl font-semibold uppercase leading-[1.08] tracking-[0.05em] text-alabaster drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-4xl md:text-[clamp(1.65rem,2.35vw,2.65rem)]">
+                  <span className="block overflow-hidden pb-0.5">
+                    <span ref={introLine1Ref} className="block whitespace-nowrap">
                       {scene.lineOne}
                     </span>
                   </span>
-                  <span className="mt-1.5 block overflow-hidden">
-                    <span ref={introLine2Ref} className="block text-solar">
+                  <span className="mt-1 block overflow-hidden pb-0.5">
+                    <span
+                      ref={introLine2Ref}
+                      className="block whitespace-nowrap text-solar"
+                    >
                       {scene.lineTwo}
                     </span>
                   </span>
