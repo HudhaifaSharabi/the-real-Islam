@@ -215,10 +215,10 @@ export function Navbar({ onOpenRequest, overDarkHero = true }: NavbarProps) {
                   : "pointer-events-none translate-x-2 opacity-0"
               )}
             >
-              <div ref={emblemRef} className="will-change-transform">
+              <div ref={emblemRef} className="shrink-0 will-change-transform">
                 <BrandLogo variant="emblem" className="h-8 w-8" />
               </div>
-              <span className="hidden font-serif text-lg font-semibold tracking-tight text-ink sm:inline">
+              <span className="hidden whitespace-nowrap font-serif text-lg font-semibold tracking-tight text-ink sm:inline">
                 The Real <span className="text-accent">Islam</span>
               </span>
             </div>

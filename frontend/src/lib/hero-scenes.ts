@@ -13,10 +13,9 @@ export interface HeroSceneLayers {
 
 export interface HeroSceneConfig {
   key: HeroSceneKey;
-  /** Short 3–5 word phrase speaking directly to the visitor's state */
-  phrase: string;
-  /** Highlighted word rendered in Solar Amber (#FD9A01) */
-  accentWord: string;
+  /** Short 3–4 word ALL-CAPS phrase describing the person's state before/after */
+  lineOne: string;
+  lineTwo: string;
   ctaLabel: string;
   layers: HeroSceneLayers;
 }
@@ -24,8 +23,8 @@ export interface HeroSceneConfig {
 export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   night: {
     key: "night",
-    phrase: "Still searching for",
-    accentWord: "peace?",
+    lineOne: "LOST IN",
+    lineTwo: "THE DARK",
     ctaLabel: "Step Into the Light",
     layers: {
       background: "/hero/scene-1/city-night.jpg",
@@ -35,8 +34,8 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   },
   dawn: {
     key: "dawn",
-    phrase: "Peace was waiting",
-    accentWord: "here.",
+    lineOne: "FOUND IN",
+    lineTwo: "THE LIGHT",
     ctaLabel: "Talk Privately",
     layers: {
       background: "/hero/scene-2/03-City.png",
