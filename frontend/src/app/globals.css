@@ -120,6 +120,33 @@
   }
 }
 
+/* Custom Sleek 60-30-10 Browser Scrollbar (Chrome/Edge/Safari + Firefox fallback) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) var(--surface-canvas);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-solar);
+}
+
 /* Lenis smooth scroll base styling */
 html.lenis,
 html.lenis body {
