@@ -23,8 +23,8 @@ export interface HeroSceneConfig {
 export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   night: {
     key: "night",
-    lineOne: "EVERYTHING OUTSIDE",
-    lineTwo: "EMPTY INSIDE",
+    lineOne: "A RESTLESS",
+    lineTwo: "HEART",
     ctaLabel: "Open The Door",
     layers: {
       background: "/hero/scene-1/city-night.jpg",
@@ -34,8 +34,8 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   },
   dawn: {
     key: "dawn",
-    lineOne: "THE HEART",
-    lineTwo: "CAME HOME",
+    lineOne: "FINALLY",
+    lineTwo: "AT REST",
     ctaLabel: "Talk Privately",
     layers: {
       background: "/hero/scene-2/03-City.png",

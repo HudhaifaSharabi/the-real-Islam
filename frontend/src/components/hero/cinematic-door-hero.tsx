@@ -499,16 +499,16 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
           )}
         />
 
-        {/* SYMMETRIC PSYCHOLOGICAL BEFORE / AFTER PHRASE + SINGLE CTA
-            - Scene 1 (Night): Right Middle Wall ("EVERYTHING OUTSIDE. EMPTY INSIDE.")
-            - Scene 2 (Dawn):  Left Middle Side  ("THE HEART CAME HOME.") */}
+        {/* SYMMETRIC PSYCHOLOGICAL BEFORE / AFTER CINEMA DISPLAY + BESPOKE LUXURY CTA
+            - Scene 1 (Night): Right Center Wall ("A RESTLESS / HEART")
+            - Scene 2 (Dawn):  Left Center Side  ("FINALLY / AT REST") */}
         <div
           ref={wallCopyRef}
           className={cn(
             "pointer-events-none absolute z-[25] inset-x-0 bottom-10 px-6 sm:px-10 md:inset-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:px-0",
             isDawn
               ? "md:left-[5.5%] md:right-auto"
-              : "md:left-[60.5%] md:right-[10%]"
+              : "md:left-[61%] md:right-[10%]"
           )}
         >
           <div className="pointer-events-auto">
@@ -519,32 +519,71 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: isDawn ? 16 : -16 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-6"
+                className="space-y-7"
               >
-                <h1 className="font-serif text-3xl font-semibold uppercase leading-[1.08] tracking-[0.05em] text-alabaster drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-4xl md:text-[clamp(1.65rem,2.35vw,2.65rem)]">
-                  <span className="block overflow-hidden pb-0.5">
-                    <span ref={introLine1Ref} className="block whitespace-nowrap">
-                      {scene.lineOne}
-                    </span>
-                  </span>
-                  <span className="mt-1 block overflow-hidden pb-0.5">
-                    <span
-                      ref={introLine2Ref}
-                      className="block whitespace-nowrap text-solar"
-                    >
-                      {scene.lineTwo}
-                    </span>
-                  </span>
-                </h1>
+                <div className="space-y-4">
+                  {/* Refined 10% Solar Amber Architectural Hairline */}
+                  <div
+                    aria-hidden="true"
+                    className="h-[1.5px] w-14 bg-gradient-to-r from-solar via-solar/80 to-transparent"
+                  />
 
+                  <h1 className="font-display text-4xl font-semibold uppercase leading-[1.06] tracking-[0.1em] text-alabaster drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] sm:text-5xl md:text-[clamp(2.35rem,3.8vw,4.15rem)]">
+                    <span className="block overflow-hidden pb-1">
+                      <span
+                        ref={introLine1Ref}
+                        className="block whitespace-nowrap"
+                      >
+                        {scene.lineOne}
+                      </span>
+                    </span>
+                    <span className="mt-1 block overflow-hidden pb-1">
+                      <span
+                        ref={introLine2Ref}
+                        className="block whitespace-nowrap text-solar drop-shadow-[0_4px_26px_rgba(253,154,1,0.35)]"
+                      >
+                        {scene.lineTwo}
+                      </span>
+                    </span>
+                  </h1>
+                </div>
+
+                {/* Bespoke Luxury Architectural CTA Button (Liquid Solar Sweep + Corner Accents) */}
                 <div ref={introCtaRef}>
                   <MagneticButton
                     type="button"
                     onClick={handleHeroCta}
-                    className="group inline-flex items-center gap-2.5 rounded-full bg-solar px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-navy shadow-[0_14px_34px_-8px_rgba(253,154,1,0.6)] transition-colors duration-300 hover:bg-[#ffa926] sm:text-sm cursor-pointer"
+                    className="group relative inline-flex items-center overflow-hidden rounded-[3px] border border-solar/80 bg-navy/60 text-alabaster shadow-[0_18px_40px_-14px_rgba(0,0,0,0.75)] backdrop-blur-md transition-colors duration-500 hover:border-solar hover:text-navy cursor-pointer"
                   >
-                    <span>{scene.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    {/* Liquid Solar Amber Fill Sweep on Hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-solar transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0"
+                    />
+
+                    {/* Quiet Periodic Light Sheen Glint */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-alabaster/25 to-transparent animate-[ctaSheen_5.5s_ease-in-out_infinite] group-hover:opacity-0"
+                    />
+
+                    {/* Subtle Architectural Corner Ticks */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-0 h-2 w-2 border-l-2 border-t-2 border-solar"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 border-b-2 border-r-2 border-solar"
+                    />
+
+                    <span className="relative z-10 px-7 py-4 font-sans text-xs font-semibold uppercase tracking-[0.22em] sm:text-[13px]">
+                      {scene.ctaLabel}
+                    </span>
+
+                    <span className="relative z-10 flex h-full items-center border-l border-solar/40 px-4 py-4 transition-colors duration-500 group-hover:border-navy/25">
+                      <ArrowRight className="h-4 w-4 text-solar transition-all duration-300 group-hover:translate-x-1 group-hover:text-navy" />
+                    </span>
                   </MagneticButton>
                 </div>
               </motion.div>

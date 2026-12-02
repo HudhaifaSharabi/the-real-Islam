@@ -92,6 +92,7 @@
   --color-accent-hover: var(--accent-solar-hover);
   --color-accent-soft: var(--accent-solar-soft);
 
+  --font-display: var(--font-cinzel), Georgia, "Times New Roman", serif;
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
@@ -155,6 +156,16 @@ html.lenis body {
   50% {
     transform: translate3d(14px, -22px, 0) scale(1.25);
     opacity: 0.85;
+  }
+}
+
+@keyframes ctaSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  35%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
   }
 }
 
