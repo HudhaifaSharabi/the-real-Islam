@@ -3,6 +3,8 @@ node_modules/
 .pnp
 .pnp.*
 frontend/.next/
+frontend/.open-next/
+frontend/.wrangler/
 frontend/out/
 frontend/build/
 frontend/dist/
