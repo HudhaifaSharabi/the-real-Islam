@@ -17,22 +17,24 @@ interface CinematicDoorHeroProps {
 }
 
 /**
- * Awwwards 3-Layer POV Doorway Hero with Symmetric Before/After Storytelling:
- * - Zero timers: transforms from Night (Lost) -> Dawn (Found/Peace) ONLY on Scroll or Button Click.
- * - Inverse Window-Origin Radial Masks ensure the Night Room (including the seated silhouette
- *   overlapping the window pane) disappears cleanly wherever the Dawn Room enters — ZERO ghosting.
- * - Symmetric Editorial Composition:
- *     Scene 1 (Night): Subject on Left -> BIG ALL-CAPS "LOST IN THE DARK" on Right Center.
- *     Scene 2 (Dawn):  Subject on Right -> BIG ALL-CAPS "FOUND IN THE LIGHT" on Left Center.
+ * Psychological 3-Layer POV Doorway Hero ("Seeing Yourself From Behind the Door"):
+ * - Exact 16:9 fitted cinema stage on desktop so 100% of artwork details stay visible & uncropped
+ * - Choreographed 3-layer opening entrance (City -> Room -> Foreground Door sweeping into POV -> Copy)
+ * - Fast, responsive ScrollTrigger pinned scrub (+=65%) OR instant 1.25s CTA click transition
+ * - Inverse radial sunrise masks prevent any Night-to-Dawn window ghosting
+ * - Symmetric psychological Before/After ALL-CAPS framing (Right Center -> Left Center)
  */
 export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // 3 Z-depth parallax refs
+  // 3 Z-depth container refs (entrance + mouse parallax)
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const midLayerRef = useRef<HTMLDivElement>(null);
   const fgLayerRef = useRef<HTMLDivElement>(null);
   const wallCopyRef = useRef<HTMLDivElement>(null);
+  const introLine1Ref = useRef<HTMLSpanElement>(null);
+  const introLine2Ref = useRef<HTMLSpanElement>(null);
+  const introCtaRef = useRef<HTMLDivElement>(null);
 
   // Synchronized Night <-> Dawn mask refs
   const dawnCityRef = useRef<HTMLDivElement>(null);
@@ -75,7 +77,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
 
     if (lenis) {
       lenis.scrollTo(st.end, {
-        duration: 1.8,
+        duration: 1.25,
         easing: (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2),
       });
       return;
@@ -84,7 +86,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
     const proxy = { y: window.scrollY };
     gsap.to(proxy, {
       y: st.end,
-      duration: 1.75,
+      duration: 1.2,
       ease: "power2.inOut",
       onUpdate: () => {
         window.scrollTo(0, proxy.y);
@@ -92,7 +94,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
     });
   }, [activeScene, onOpenRequest]);
 
-  // 1. Opening Doorway Entrance + Pinned ScrollTrigger Window-Origin Sunrise Wave
+  // 1. Choreographed 3-Layer Psychological Opening + Fast Pinned Sunrise Scrub
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -102,38 +104,75 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
     ).matches;
 
     const ctx = gsap.context(() => {
+      // Staggered 3-Layer Opening Choreography (City -> Room -> Door POV -> Whispered Copy)
       if (!prefersReduced) {
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-        if (fgLayerRef.current) {
+        // Beat 1: Distant Night City emerges from quiet darkness
+        if (bgLayerRef.current) {
           intro.fromTo(
-            fgLayerRef.current,
-            { x: 20, scale: 1.03 },
-            { x: 0, scale: 1, duration: 1.4 },
+            bgLayerRef.current,
+            { opacity: 0, scale: 1.045, filter: "blur(6px)" },
+            {
+              opacity: 1,
+              scale: 1,
+              filter: "blur(0px)",
+              duration: 1.15,
+              clearProps: "filter",
+            },
             0
           );
         }
 
+        // Beat 2: Quiet Room & Solitude settles into focus
         if (midLayerRef.current) {
           intro.fromTo(
             midLayerRef.current,
-            { scale: 1.02 },
-            { scale: 1, duration: 1.5 },
-            0
+            { opacity: 0, scale: 1.03, y: 12 },
+            { opacity: 1, scale: 1, y: 0, duration: 1.15 },
+            0.28
           );
         }
 
-        if (wallCopyRef.current) {
+        // Beat 3: Half-Open Door glides into foreground POV (viewer stands behind the doorway)
+        if (fgLayerRef.current) {
           intro.fromTo(
-            wallCopyRef.current,
+            fgLayerRef.current,
+            { opacity: 0, x: 85, rotateY: -7, scale: 1.04 },
+            { opacity: 1, x: 0, rotateY: 0, scale: 1, duration: 1.25 },
+            0.58
+          );
+        }
+
+        // Beat 4: Masked editorial headline reveal + CTA
+        const lines = [introLine1Ref.current, introLine2Ref.current].filter(
+          Boolean
+        );
+        if (lines.length > 0) {
+          intro.fromTo(
+            lines,
+            { yPercent: 110, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.9,
+              stagger: 0.14,
+              ease: "power4.out",
+            },
+            1.05
+          );
+        }
+        if (introCtaRef.current) {
+          intro.fromTo(
+            introCtaRef.current,
             { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.9 },
-            0.35
+            { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" },
+            1.35
           );
         }
       }
 
-      // Initialize masks cleanly at progress 0 (100% crisp Night Scene, 0% Dawn)
+      // Initialize Scene 2 masks completely hidden at progress 0
       if (dawnCityRef.current) {
         gsap.set(dawnCityRef.current, { "--city-r": -22 });
       }
@@ -150,17 +189,18 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
         gsap.set(dawnDoorRef.current, { opacity: 0 });
       }
 
+      // Fast, responsive Pinned ScrollTrigger (+=65% => ~1.5-2 smooth scrolls!)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=145%",
+          end: "+=65%",
           pin: true,
-          scrub: 0.75,
+          scrub: 0.45,
           anticipatePin: 1,
           onUpdate: (self) => {
             const nextKey: HeroSceneKey =
-              self.progress >= 0.52 ? "dawn" : "night";
+              self.progress >= 0.48 ? "dawn" : "night";
             setActiveScene((prev) => (prev === nextKey ? prev : nextKey));
           },
         },
@@ -168,69 +208,69 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
 
       scrollTriggerRef.current = tl.scrollTrigger ?? null;
 
-      // Stage 1 (0.00 -> 0.45): City Skyline outside the left windows brightens into morning
+      // Stage 1 (0.00 -> 0.42): Distant Skyline breaks into sunrise
       if (dawnCityRef.current) {
         tl.to(
           dawnCityRef.current,
-          { "--city-r": 155, duration: 0.45, ease: "power1.inOut" },
+          { "--city-r": 155, duration: 0.42, ease: "power1.inOut" },
           0
         );
       }
 
-      // Stage 2 (0.12 -> 0.86): Dawn Room expands from the left window while the Night Room
-      // is masked out cleanly along the exact same wavefront (eliminating window ghosting!)
+      // Stage 2 (0.10 -> 0.85): Morning light wave sweeps from left window across room
+      // while Night Room inverse-masks cleanly away (zero window ghosting!)
       if (dawnRoomRef.current) {
         tl.to(
           dawnRoomRef.current,
-          { "--dawn-r": 158, duration: 0.74, ease: "power1.inOut" },
-          0.12
+          { "--dawn-r": 158, duration: 0.75, ease: "power1.inOut" },
+          0.1
         );
       }
       if (nightRoomRef.current) {
         tl.to(
           nightRoomRef.current,
-          { "--night-r": 158, duration: 0.74, ease: "power1.inOut" },
-          0.12
+          { "--night-r": 158, duration: 0.75, ease: "power1.inOut" },
+          0.1
         );
         tl.to(
           nightRoomRef.current,
           { opacity: 0, duration: 0.12, ease: "none" },
-          0.76
+          0.74
         );
       }
 
-      // Subtle traveling Solar Amber leading light frontier (0 opacity at start & end)
+      // Delicate traveling Solar Amber light frontier (invisible at 0% & 100%)
       if (dawnRimRef.current) {
         tl.to(
           dawnRimRef.current,
-          { "--rim-r": 148, duration: 0.74, ease: "power1.inOut" },
-          0.12
+          { "--rim-r": 148, duration: 0.75, ease: "power1.inOut" },
+          0.1
         );
         tl.to(
           dawnRimRef.current,
-          { opacity: 0.58, duration: 0.16, ease: "power2.out" },
-          0.12
+          { opacity: 0.52, duration: 0.16, ease: "power2.out" },
+          0.1
         );
         tl.to(
           dawnRimRef.current,
           { opacity: 0, duration: 0.22, ease: "power2.in" },
-          0.66
+          0.64
         );
       }
 
-      // Stage 3 (0.50 -> 1.00): Foreground Half-Open Door & Morning Flowers illuminate last
+      // Stage 3 (0.48 -> 1.00): Foreground Half-Open Door & Flowers catch morning light
       if (dawnDoorRef.current) {
         tl.to(
           dawnDoorRef.current,
-          { opacity: 1, duration: 0.46, ease: "power2.inOut" },
-          0.5
+          { opacity: 1, duration: 0.48, ease: "power2.inOut" },
+          0.48
         );
       }
       if (nightDoorRef.current) {
         tl.to(
           nightDoorRef.current,
-          { opacity: 0, duration: 0.46, ease: "power2.inOut" },
-          0.5
+          { opacity: 0, duration: 0.48, ease: "power2.inOut" },
+          0.48
         );
       }
     }, section);
@@ -241,7 +281,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
     };
   }, []);
 
-  // 2. 60fps GSAP quickTo 3-Layer 3D Mouse Parallax ("Peeking Behind the Door")
+  // 2. 60fps GSAP quickTo 3-Layer Mouse Parallax ("Peeking Behind the Door")
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -294,20 +334,20 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
-      bgX?.(-nx * 10);
-      bgY?.(-ny * 6);
+      bgX?.(-nx * 9);
+      bgY?.(-ny * 5);
 
-      midX?.(-nx * 18);
-      midY?.(-ny * 10);
-      midRotY?.(nx * 1.15);
-      midRotX?.(-ny * 0.65);
+      midX?.(-nx * 16);
+      midY?.(-ny * 9);
+      midRotY?.(nx * 1.1);
+      midRotX?.(-ny * 0.6);
 
-      wallX?.(-nx * 16);
-      wallY?.(-ny * 9);
+      wallX?.(-nx * 14);
+      wallY?.(-ny * 8);
 
-      fgX?.(-nx * 36);
-      fgY?.(-ny * 15);
-      fgRotY?.(nx * 2.4);
+      fgX?.(-nx * 32);
+      fgY?.(-ny * 14);
+      fgRotY?.(nx * 2.2);
     };
 
     const handleMouseLeave = () => {
@@ -340,7 +380,6 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
       "radial-gradient(circle at 18% 28%, #000 calc(var(--city-r, -22) * 1% - 16%), transparent calc(var(--city-r, -22) * 1% + 16%))",
   } as React.CSSProperties;
 
-  // Exact inverse mask on Night Room so zero pixels (like the head overlapping the window) remain behind Dawn Room
   const nightRoomMaskStyle = {
     WebkitMaskImage:
       "radial-gradient(circle at 18% 28%, transparent calc(var(--night-r, -22) * 1% - 16%), #000 calc(var(--night-r, -22) * 1% + 16%))",
@@ -357,7 +396,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
 
   const rimGlowStyle = {
     background:
-      "radial-gradient(circle at 18% 28%, transparent calc(var(--rim-r, -18) * 1% - 12%), rgba(253, 154, 1, 0.34) calc(var(--rim-r, -18) * 1%), rgba(248, 247, 244, 0.22) calc(var(--rim-r, -18) * 1% + 4%), transparent calc(var(--rim-r, -18) * 1% + 14%))",
+      "radial-gradient(circle at 18% 28%, transparent calc(var(--rim-r, -18) * 1% - 12%), rgba(253, 154, 1, 0.32) calc(var(--rim-r, -18) * 1%), rgba(248, 247, 244, 0.2) calc(var(--rim-r, -18) * 1% + 4%), transparent calc(var(--rim-r, -18) * 1% + 14%))",
   } as React.CSSProperties;
 
   return (
@@ -365,14 +404,14 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
       id="hero"
       ref={sectionRef}
       aria-label="The Real Islam — Opening Scene"
-      className="relative h-screen min-h-[600px] w-full overflow-hidden bg-[#06090f] text-alabaster select-none"
+      className="relative flex h-screen min-h-[600px] w-full items-center justify-center overflow-hidden bg-[#04070d] text-alabaster select-none"
     >
-      {/* 3D Perspective Stage */}
-      <div className="relative h-full w-full [perspective:1400px] [transform-style:preserve-3d]">
+      {/* Exact 16:9 Cinema Stage on md+ so 100% of artwork details stay visible & properly scaled */}
+      <div className="relative h-full w-full overflow-hidden [perspective:1400px] [transform-style:preserve-3d] md:h-[min(100vh,56.25vw)] md:w-[min(100vw,177.78vh)]">
         {/* LAYER 1 (Z-FAR): City Skyline behind Cut-Out Windows */}
         <div
           ref={bgLayerRef}
-          className="pointer-events-none absolute -inset-[2%] z-10 will-change-transform"
+          className="pointer-events-none absolute -inset-[1.8%] z-10 will-change-transform"
         >
           <Image
             src={nightLayers.background}
@@ -399,12 +438,12 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
           </div>
         </div>
 
-        {/* LAYER 2 (Z-MID): Main Room & Subject (1672x941 Original PNGs) */}
+        {/* LAYER 2 (Z-MID): Main Room & Subject (Full 1672x941 Original PNGs) */}
         <div
           ref={midLayerRef}
-          className="pointer-events-none absolute -inset-[2%] z-20 will-change-transform [transform-style:preserve-3d]"
+          className="pointer-events-none absolute -inset-[1.8%] z-20 will-change-transform [transform-style:preserve-3d]"
         >
-          {/* Scene 1 Night Room — inverse-masked cleanly as the Sunrise Wave expands */}
+          {/* Scene 1 Night Room — inverse-masked cleanly with zero window ghosting */}
           <div
             ref={nightRoomRef}
             style={nightRoomMaskStyle}
@@ -436,7 +475,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
             />
           </div>
 
-          {/* Crisp Traveling Solar Amber Light Edge (vanishes cleanly at 0% & 100%) */}
+          {/* Subtle Traveling Solar Amber Light Edge */}
           <div
             ref={dawnRimRef}
             aria-hidden="true"
@@ -445,65 +484,75 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
           />
         </div>
 
-        {/* Minimal Top Gradient strictly behind Navbar for readability */}
+        {/* Minimal Top Gradient strictly behind Navbar */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-[22] h-28 bg-gradient-to-b from-[#011224]/70 to-transparent"
         />
 
-        {/* Subtle Left-Side Readability Scrim ONLY in Scene 2 so the left ALL-CAPS phrase pops sharply */}
+        {/* Localized Left-Side Contrast Gradient ONLY during Scene 2 */}
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-y-0 left-0 z-[23] w-[46%] bg-gradient-to-r from-[#011224]/65 via-[#011224]/30 to-transparent transition-opacity duration-700",
+            "pointer-events-none absolute inset-y-0 left-0 z-[23] w-[46%] bg-gradient-to-r from-[#011224]/70 via-[#011224]/35 to-transparent transition-opacity duration-700",
             isDawn ? "opacity-100" : "opacity-0"
           )}
         />
 
-        {/* SYMMETRIC BEFORE / AFTER BIG ALL-CAPS PHRASE + SINGLE CTA BUTTON
-            - Scene 1 (Night): Right Center Wall (subject is on the left)
-            - Scene 2 (Dawn):  Left Center Side  (subject is praying on the right) */}
+        {/* SYMMETRIC PSYCHOLOGICAL BEFORE / AFTER PHRASE + SINGLE CTA
+            - Scene 1 (Night): Right Middle Wall ("EVERYTHING OUTSIDE. EMPTY INSIDE.")
+            - Scene 2 (Dawn):  Left Middle Side  ("THE HEART CAME HOME.") */}
         <div
           ref={wallCopyRef}
           className={cn(
-            "pointer-events-none absolute z-[25] inset-x-0 bottom-12 px-6 sm:px-10 lg:inset-auto lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:px-0",
+            "pointer-events-none absolute z-[25] inset-x-0 bottom-10 px-6 sm:px-10 md:inset-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:px-0",
             isDawn
-              ? "lg:left-[5.5%] lg:right-auto"
-              : "lg:left-[62.5%] lg:right-[10.5%]"
+              ? "md:left-[5%] md:right-auto"
+              : "md:left-[61.5%] md:right-[10.5%]"
           )}
         >
           <div className="pointer-events-auto max-w-md">
             <AnimatePresence mode="wait">
               <motion.div
                 key={scene.key}
-                initial={{ opacity: 0, x: isDawn ? -22 : 22 }}
+                initial={{ opacity: 0, x: isDawn ? -20 : 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: isDawn ? 18 : -18 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, x: isDawn ? 16 : -16 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-6"
               >
-                <h1 className="font-serif text-5xl font-semibold uppercase leading-[0.98] tracking-[0.06em] text-alabaster drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] sm:text-6xl lg:text-[4rem]">
-                  <span className="block">{scene.lineOne}</span>
-                  <span className="mt-1 block text-solar">{scene.lineTwo}</span>
+                <h1 className="font-serif text-4xl font-semibold uppercase leading-[0.98] tracking-[0.06em] text-alabaster drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-[3.5rem]">
+                  <span className="block overflow-hidden">
+                    <span ref={introLine1Ref} className="block">
+                      {scene.lineOne}
+                    </span>
+                  </span>
+                  <span className="mt-1.5 block overflow-hidden">
+                    <span ref={introLine2Ref} className="block text-solar">
+                      {scene.lineTwo}
+                    </span>
+                  </span>
                 </h1>
 
-                <MagneticButton
-                  type="button"
-                  onClick={handleHeroCta}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-solar px-8 py-4 text-xs font-bold uppercase tracking-[0.12em] text-navy shadow-[0_14px_34px_-8px_rgba(253,154,1,0.6)] transition-colors duration-300 hover:bg-[#ffa926] sm:text-sm cursor-pointer"
-                >
-                  <span>{scene.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </MagneticButton>
+                <div ref={introCtaRef}>
+                  <MagneticButton
+                    type="button"
+                    onClick={handleHeroCta}
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-solar px-8 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-navy shadow-[0_14px_34px_-8px_rgba(253,154,1,0.6)] transition-colors duration-300 hover:bg-[#ffa926] sm:text-sm cursor-pointer"
+                  >
+                    <span>{scene.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </MagneticButton>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        {/* LAYER 3 (Z-NEAR): Foreground Half-Open Door (Night -> Sunlit Morning) */}
+        {/* LAYER 3 (Z-NEAR): Foreground Half-Open Door */}
         <div
           ref={fgLayerRef}
-          className="pointer-events-none absolute -inset-[3%] z-30 origin-right will-change-transform"
+          className="pointer-events-none absolute -inset-[2.8%] z-30 origin-right will-change-transform"
         >
           <div ref={nightDoorRef} className="absolute inset-0">
             <Image

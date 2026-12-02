@@ -13,7 +13,7 @@ export interface HeroSceneLayers {
 
 export interface HeroSceneConfig {
   key: HeroSceneKey;
-  /** Short 3–4 word ALL-CAPS phrase describing the person's state before/after */
+  /** Deep psychological 3–4 word ALL-CAPS pair capturing before/after inner state */
   lineOne: string;
   lineTwo: string;
   ctaLabel: string;
@@ -23,9 +23,9 @@ export interface HeroSceneConfig {
 export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   night: {
     key: "night",
-    lineOne: "LOST IN",
-    lineTwo: "THE DARK",
-    ctaLabel: "Step Into the Light",
+    lineOne: "EVERYTHING OUTSIDE.",
+    lineTwo: "EMPTY INSIDE.",
+    ctaLabel: "Open The Door",
     layers: {
       background: "/hero/scene-1/city-night.jpg",
       midground: "/hero/scene-1/Midtown-Room-Night.png",
@@ -34,8 +34,8 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
   },
   dawn: {
     key: "dawn",
-    lineOne: "FOUND IN",
-    lineTwo: "THE LIGHT",
+    lineOne: "THE HEART",
+    lineTwo: "CAME HOME.",
     ctaLabel: "Talk Privately",
     layers: {
       background: "/hero/scene-2/03-City.png",
