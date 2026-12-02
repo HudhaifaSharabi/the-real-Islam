@@ -36,7 +36,7 @@ export const HERO_SCENES: Record<HeroSceneKey, HeroSceneConfig> = {
     key: "dawn",
     lineOne: "FINALLY",
     lineTwo: "AT REST",
-    ctaLabel: "Talk Privately",
+    ctaLabel: "Discover Why",
     layers: {
       background: "/hero/scene-2/03-City.png",
       midground: "/hero/scene-2/02-Room.png",

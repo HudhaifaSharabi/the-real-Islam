@@ -65,7 +65,7 @@ export function HomeExperience() {
         {/* ================================================================
             CHAPTER 01 — 3-LAYER POV DOORWAY CINEMATIC HERO
            ================================================================ */}
-        <CinematicDoorHero onOpenRequest={() => setModalOpen(true)} />
+        <CinematicDoorHero />
 
         {/* ================================================================
             CHAPTER 02 — 60-30-10 VISUAL ARCHITECTURE & MEDIA SYSTEM

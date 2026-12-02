@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { HERO_SCENES, type HeroSceneKey } from "@/lib/hero-scenes";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 interface CinematicDoorHeroProps {
-  onOpenRequest: () => void;
+  /** Target element selector for Scene 2 button scroll (defaults to the section right after Hero) */
+  nextSectionSelector?: string;
 }
 
 /**
@@ -24,7 +25,9 @@ interface CinematicDoorHeroProps {
  * - Inverse radial sunrise masks prevent any Night-to-Dawn window ghosting
  * - Symmetric psychological Before/After ALL-CAPS framing (Right Center -> Left Center)
  */
-export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
+export function CinematicDoorHero({
+  nextSectionSelector,
+}: CinematicDoorHeroProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
 
   // 3 Z-depth container refs (entrance + mouse parallax)
@@ -53,8 +56,37 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
   const dawnLayers = HERO_SCENES.dawn.layers;
 
   const handleHeroCta = useCallback(() => {
+    const lenis = (
+      window as Window & {
+        __lenis?: {
+          scrollTo: (
+            target: number | HTMLElement,
+            opts?: { duration?: number; easing?: (t: number) => number }
+          ) => void;
+        };
+      }
+    ).__lenis;
+
     if (activeScene === "dawn") {
-      onOpenRequest();
+      const nextSection = (
+        nextSectionSelector
+          ? document.querySelector<HTMLElement>(nextSectionSelector)
+          : (sectionRef.current?.closest(".pin-spacer")
+              ?.nextElementSibling as HTMLElement | null) ??
+            (sectionRef.current?.nextElementSibling as HTMLElement | null)
+      ) as HTMLElement | null;
+
+      if (nextSection) {
+        if (lenis) {
+          lenis.scrollTo(nextSection, {
+            duration: 1.35,
+            easing: (t) =>
+              t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+          });
+        } else {
+          nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
       return;
     }
 
@@ -63,17 +95,6 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
       setActiveScene("dawn");
       return;
     }
-
-    const lenis = (
-      window as Window & {
-        __lenis?: {
-          scrollTo: (
-            target: number,
-            opts?: { duration?: number; easing?: (t: number) => number }
-          ) => void;
-        };
-      }
-    ).__lenis;
 
     if (lenis) {
       lenis.scrollTo(st.end, {
@@ -92,7 +113,7 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
         window.scrollTo(0, proxy.y);
       },
     });
-  }, [activeScene, onOpenRequest]);
+  }, [activeScene, nextSectionSelector]);
 
   // 1. Choreographed 3-Layer Psychological Opening + Fast Pinned Sunrise Scrub
   useEffect(() => {
@@ -582,7 +603,11 @@ export function CinematicDoorHero({ onOpenRequest }: CinematicDoorHeroProps) {
                     </span>
 
                     <span className="relative z-10 flex h-full items-center border-l border-solar/40 px-4 py-4 transition-colors duration-500 group-hover:border-navy/25">
-                      <ArrowRight className="h-4 w-4 text-solar transition-all duration-300 group-hover:translate-x-1 group-hover:text-navy" />
+                      {isDawn ? (
+                        <ArrowDown className="h-4 w-4 text-solar transition-all duration-300 group-hover:translate-y-1 group-hover:text-navy" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4 text-solar transition-all duration-300 group-hover:translate-x-1 group-hover:text-navy" />
+                      )}
                     </span>
                   </MagneticButton>
                 </div>
