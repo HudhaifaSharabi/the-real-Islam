@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a new section, storytelling experience, or Frappe integration
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: User Goal & Mission Alignment
+      description: How does this serve the visitor's journey and CTA experience?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed Details
+      description: Describe UI/UX, motion, or backend requirements.
+    validations:
+      required: true

@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   THE REAL ISLAM — STRICT 3-COLOR 60-30-10 DESIGN SYSTEM
+   Exact Logo Primitives:
+     - Alabaster Ivory : #F8F7F4
+     - Midnight Navy   : #011A33
+     - Solar Amber     : #FD9A01
+   ============================================================================ */
+
+:root {
+  /* Brand Primitives */
+  --brand-alabaster: #f8f7f4;
+  --brand-navy: #011a33;
+  --brand-solar: #fd9a01;
+
+  /* LIGHT MODE — 60% Alabaster | 30% Midnight Navy | 10% Solar Amber */
+  --surface-canvas: #f8f7f4;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #f1efea;
+  --surface-contrast: #011a33;
+
+  --ink-primary: #011a33;
+  --ink-secondary: rgba(1, 26, 51, 0.74);
+  --ink-muted: rgba(1, 26, 51, 0.56);
+  --ink-on-contrast: #f8f7f4;
+  --ink-on-solar: #011a33;
+
+  --border-subtle: rgba(1, 26, 51, 0.12);
+  --border-strong: rgba(1, 26, 51, 0.24);
+
+  --accent-solar: #fd9a01;
+  --accent-solar-hover: #e38900;
+  --accent-solar-soft: rgba(253, 154, 1, 0.12);
+  --accent-solar-glow: rgba(253, 154, 1, 0.22);
+
+  /* 60-30-10 Media Grading Overlays (Light Mode) */
+  --media-dominant-tint: rgba(248, 247, 244, 0.14);
+  --media-secondary-shadow: rgba(1, 26, 51, 0.42);
+  --media-accent-rim: rgba(253, 154, 1, 0.24);
+}
+
+.dark {
+  /* DARK MODE — 60% Midnight Navy | 30% Alabaster | 10% Solar Amber */
+  --surface-canvas: #011a33;
+  --surface-elevated: #052545;
+  --surface-subtle: #011326;
+  --surface-contrast: #f8f7f4;
+
+  --ink-primary: #f8f7f4;
+  --ink-secondary: rgba(248, 247, 244, 0.78);
+  --ink-muted: rgba(248, 247, 244, 0.56);
+  --ink-on-contrast: #011a33;
+  --ink-on-solar: #011a33;
+
+  --border-subtle: rgba(248, 247, 244, 0.14);
+  --border-strong: rgba(248, 247, 244, 0.28);
+
+  --accent-solar: #fd9a01;
+  --accent-solar-hover: #ffa926;
+  --accent-solar-soft: rgba(253, 154, 1, 0.16);
+  --accent-solar-glow: rgba(253, 154, 1, 0.3);
+
+  /* 60-30-10 Media Grading Overlays (Dark Mode) */
+  --media-dominant-tint: rgba(1, 26, 51, 0.28);
+  --media-secondary-shadow: rgba(1, 18, 36, 0.62);
+  --media-accent-rim: rgba(253, 154, 1, 0.3);
+}
+
+@theme inline {
+  --color-alabaster: var(--brand-alabaster);
+  --color-navy: var(--brand-navy);
+  --color-solar: var(--brand-solar);
+
+  --color-canvas: var(--surface-canvas);
+  --color-elevated: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-contrast: var(--surface-contrast);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-contrast: var(--ink-on-contrast);
+  --color-ink-on-solar: var(--ink-on-solar);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent-solar);
+  --color-accent-hover: var(--accent-solar-hover);
+  --color-accent-soft: var(--accent-solar-soft);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: auto; /* Controlled smoothly by Lenis */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-solar);
+    color: var(--brand-navy);
+  }
+}
+
+/* Lenis smooth scroll base styling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* 60-30-10 Media Grading Helpers */
+.media-grade-editorial {
+  filter: contrast(1.04) saturate(0.92);
+}
+
+.media-grade-tritone {
+  filter: url(#tri-tone-60-30-10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

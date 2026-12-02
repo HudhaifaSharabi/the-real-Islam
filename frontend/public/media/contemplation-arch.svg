@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <radialGradient id="nightAmber" cx="50%" cy="46%" r="34%">
+      <stop offset="0%" stop-color="#FD9A01" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#FD9A01" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FD9A01" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nightCanvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#011326"/>
+      <stop offset="100%" stop-color="#011A33"/>
+    </linearGradient>
+  </defs>
+  <!-- 60% Deep Midnight Navy Contemplative Canvas -->
+  <rect width="1200" height="900" fill="url(#nightCanvas)"/>
+  <!-- 10% Warm Solar Lantern Light -->
+  <circle cx="600" cy="410" r="300" fill="url(#nightAmber)"/>
+  <!-- 30% Alabaster Ivory Geometric Light Rays & Quiet Courtyard Lines -->
+  <circle cx="600" cy="410" r="245" stroke="#F8F7F4" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="600" cy="410" r="175" stroke="#F8F7F4" stroke-opacity="0.34" stroke-width="1.5"/>
+  <path d="M320 900 L320 420 C320 265, 445 140, 600 140 C755 140, 880 265, 880 420 L880 900" stroke="#F8F7F4" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M400 900 L400 440 C400 328, 490 238, 600 238 C710 238, 800 328, 800 440 L800 900" stroke="#F8F7F4" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M510 410 A90 90 0 1 0 658 478 A72 72 0 1 1 510 410 Z" fill="#F8F7F4"/>
+  <circle cx="635" cy="382" r="26" fill="#FD9A01"/>
+  <line x1="0" y1="740" x2="1200" y2="740" stroke="#F8F7F4" stroke-opacity="0.18" stroke-width="1.5"/>
+</svg>

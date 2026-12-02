@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <radialGradient id="solarGlow" cx="72%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#FD9A01" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FD9A01" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FD9A01" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skyBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F7F4"/>
+      <stop offset="72%" stop-color="#EFECE5"/>
+      <stop offset="100%" stop-color="#E6E1D6"/>
+    </linearGradient>
+    <linearGradient id="archShadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#011A33"/>
+      <stop offset="100%" stop-color="#04294D"/>
+    </linearGradient>
+  </defs>
+  <!-- 60% Warm Alabaster Daylight Canvas -->
+  <rect width="1200" height="900" fill="url(#skyBase)"/>
+  <!-- 10% Solar Amber Dawn Focal Point -->
+  <circle cx="860" cy="290" r="320" fill="url(#solarGlow)"/>
+  <circle cx="860" cy="290" r="64" fill="#FD9A01"/>
+  <!-- 30% Deep Midnight Navy Architectural Sanctuary & Horizon -->
+  <path d="M0 640 C260 580, 480 680, 760 620 C950 580, 1080 615, 1200 595 L1200 900 L0 900 Z" fill="url(#archShadow)"/>
+  <path d="M120 900 L120 420 C120 265, 245 150, 390 150 C535 150, 660 265, 660 420 L660 900 L590 900 L590 425 C590 305, 500 220, 390 220 C280 220, 190 305, 190 425 L190 900 Z" fill="#011A33"/>
+  <!-- Subtle Golden Horizon Reflection -->
+  <ellipse cx="860" cy="705" rx="140" ry="6" fill="#FD9A01" opacity="0.65"/>
+  <ellipse cx="860" cy="730" rx="86" ry="3.5" fill="#FD9A01" opacity="0.4"/>
+</svg>

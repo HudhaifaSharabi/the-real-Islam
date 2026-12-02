@@ -1,0 +1,42 @@
+# Dependencies & builds
+node_modules/
+.pnp
+.pnp.*
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Python / Frappe (future backend app)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+sites/
+logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
